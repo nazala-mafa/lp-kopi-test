@@ -1,0 +1,66 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $gutter;
+  pointer-events: none;
+
+  > * { pointer-events: auto; }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+
+  &__mark {
+    width: 26px;
+    height: 26px;
+    fill: $c-ink;
+  }
+
+  &__seam {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: .85;
+  }
+
+  &__name {
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+}
+
+.social {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    transition: color .3s, transform .3s $ease-out;
+
+    &:hover {
+      color: $c-gold-dark;
+      transform: translateY(-2px);
+    }
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+}

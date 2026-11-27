@@ -1,0 +1,50 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { height: 100%; }
+
+body {
+  margin: 0;
+  background: $c-cream;
+  color: $c-ink;
+  font-family: $f-sans;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; // satu layar penuh, navigasi lewat slider
+
+  @include mobile { overflow: auto; }
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid $c-gold;
+  outline-offset: 3px;
+}
+
+.sr-only { @include sr-only; }
+
+// Wadah "mask reveal": isi bergeser naik dari balik batas bawah.
+.mask {
+  display: block;
+  overflow: hidden;
+
+  > * { display: block; }
+}
