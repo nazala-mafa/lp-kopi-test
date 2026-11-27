@@ -13,10 +13,10 @@ $f-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 $ease-in-out: cubic-bezier(.76, 0, .24, 1);
 $ease-out: cubic-bezier(.22, 1, .36, 1);
 $ease-in: cubic-bezier(.55, 0, 1, .45);
-$dur-text-in: 800ms;
-$dur-text-out: 450ms;
-$text-in-delay: 380ms;
-$text-stagger: 90ms;
+$dur-text-in: 750ms;
+$dur-text-out: 420ms;
+$text-in-delay: 300ms;
+$text-stagger: 80ms;
 
 // Layout
 $gutter: clamp(1.25rem, 3vw, 2.5rem);

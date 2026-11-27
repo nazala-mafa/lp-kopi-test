@@ -1,0 +1,81 @@
+@use 'sass:math';
+@use 'sass:list';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Posisi tiap layer pada kanvas asli 1024×1024 (x, y, lebar, tinggi).
+// Sama dengan area crop di assets/img/layers/*.webp.
+$canvas: 1024;
+$objects: (
+  cup:          (328, 326, 450, 370),
+  spoon:        (214, 355,  96, 440),
+  beans-top:    (292, 204,  92, 125),
+  beans-right:  (718, 695, 104,  95),
+  beans-bottom: (481, 790, 147,  92),
+  leaf:         (686, 215, 162, 190),
+);
+
+// Bayangan lembut dari cahaya kiri atas (pengganti bayangan asli foto)
+$shadow-small: drop-shadow(4px 7px 5px rgba(#2b1a10, .28));
+$shadow-cup: drop-shadow(10px 16px 18px rgba(#2b1a10, .22)) drop-shadow(3px 5px 4px rgba(#2b1a10, .12));
+
+.hero__media {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: #c6bcb4;
+  touch-action: pan-x; // geser vertikal ditangani JS
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  // Latar: gradasi cahaya jendela + garis bayangan diagonal tipis
+  background:
+    linear-gradient(128deg, transparent 14%, rgba(#000, .045) 20%, transparent 27%,
+                    transparent 31%, rgba(#000, .035) 36%, transparent 44%),
+    linear-gradient(140deg, var(--lit) 0%, var(--shade) 28%, var(--mid) 62%, var(--base) 100%);
+  will-change: transform;
+
+  &.is-active,
+  &.is-leaving { visibility: visible; }
+
+  &.is-active { z-index: 2; }
+  &.is-leaving { z-index: 1; }
+}
+
+// Kanvas persegi yang menutupi panel (seperti object-fit: cover)
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.obj {
+  position: absolute;
+  height: auto;
+  filter: $shadow-small;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@each $name, $r in $objects {
+  $x: list.nth($r, 1);
+  $y: list.nth($r, 2);
+  $w: list.nth($r, 3);
+  $h: list.nth($r, 4);
+
+  .obj--#{$name} {
+    left: math.percentage(math.div($x, $canvas));
+    top: math.percentage(math.div($y, $canvas));
+    width: math.percentage(math.div($w, $canvas));
+    aspect-ratio: #{$w} / #{$h};
+  }
+}
+
+.obj--cup { filter: $shadow-cup; }

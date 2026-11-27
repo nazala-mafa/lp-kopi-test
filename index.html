@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/latte.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/layers/latte-cup.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,41 +43,65 @@
 
     <!-- Panel kiri: foto -->
     <div class="hero__media" aria-hidden="true">
-      <div class="slide is-active" style="--bg:#dcd7d3">
-        <picture>
-          <source srcset="assets/img/latte.webp" type="image/webp">
-          <img src="assets/img/latte.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene is-active" style="--lit:#e4deda;--shade:#dcd5d1;--mid:#c6bcb4;--base:#c3b9b2">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/latte-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/latte-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/latte-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/latte-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/latte-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/latte-cup.webp" alt="" decoding="async">
+        </div>
       </div>
-      <div class="slide" style="--bg:#efe6da">
-        <picture>
-          <source srcset="assets/img/flat-white.webp" type="image/webp">
-          <img src="assets/img/flat-white.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene" style="--lit:#f3ebe1;--shade:#efe4da;--mid:#e2d1c1;--base:#dfcdbd">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/flat-white-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/flat-white-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/flat-white-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/flat-white-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/flat-white-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/flat-white-cup.webp" alt="" decoding="async">
+        </div>
       </div>
-      <div class="slide" style="--bg:#dcc3a6">
-        <picture>
-          <source srcset="assets/img/macchiato.webp" type="image/webp">
-          <img src="assets/img/macchiato.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene" style="--lit:#e6d1b8;--shade:#dfc6ad;--mid:#cbae91;--base:#c6ab8f">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/macchiato-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/macchiato-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/macchiato-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/macchiato-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/macchiato-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/macchiato-cup.webp" alt="" decoding="async">
+        </div>
       </div>
-      <div class="slide" style="--bg:#a77e67">
-        <picture>
-          <source srcset="assets/img/cappuccino.webp" type="image/webp">
-          <img src="assets/img/cappuccino.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene" style="--lit:#b2886f;--shade:#ab7e65;--mid:#956850;--base:#8e634c">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/cappuccino-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/cappuccino-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/cappuccino-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/cappuccino-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/cappuccino-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/cappuccino-cup.webp" alt="" decoding="async">
+        </div>
       </div>
-      <div class="slide" style="--bg:#cfb9b0">
-        <picture>
-          <source srcset="assets/img/espresso.webp" type="image/webp">
-          <img src="assets/img/espresso.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene" style="--lit:#d4bdb3;--shade:#ceb3a8;--mid:#b6998d;--base:#b2978b">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/espresso-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/espresso-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/espresso-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/espresso-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/espresso-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/espresso-cup.webp" alt="" decoding="async">
+        </div>
       </div>
-      <div class="slide" style="--bg:#b7beb6">
-        <picture>
-          <source srcset="assets/img/black-coffee.webp" type="image/webp">
-          <img src="assets/img/black-coffee.jpg" alt="" width="1400" height="1400">
-        </picture>
+      <div class="scene" style="--lit:#c7cdc7;--shade:#bec3bd;--mid:#a0a9a2;--base:#a0a59e">
+        <div class="stage">
+          <img class="obj obj--leaf" data-obj="leaf" src="assets/img/layers/black-coffee-leaf.webp" alt="" decoding="async">
+          <img class="obj obj--beans-top" data-obj="beans-top" src="assets/img/layers/black-coffee-beans-top.webp" alt="" decoding="async">
+          <img class="obj obj--spoon" data-obj="spoon" src="assets/img/layers/black-coffee-spoon.webp" alt="" decoding="async">
+          <img class="obj obj--beans-right" data-obj="beans-right" src="assets/img/layers/black-coffee-beans-right.webp" alt="" decoding="async">
+          <img class="obj obj--beans-bottom" data-obj="beans-bottom" src="assets/img/layers/black-coffee-beans-bottom.webp" alt="" decoding="async">
+          <img class="obj obj--cup" data-obj="cup" src="assets/img/layers/black-coffee-cup.webp" alt="" decoding="async">
+        </div>
       </div>
 
       <p class="copyright">© 2026 Rasa Kopi</p>

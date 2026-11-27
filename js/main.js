@@ -2,16 +2,48 @@
   'use strict';
 
   // Samakan dengan scss/_variables.scss
-  const MEDIA_DURATION = 1100;              // durasi geser foto (ms)
-  const MEDIA_EASE = 'cubic-bezier(.76, 0, .24, 1)';
-  const TEXT_OUT = 450;                      // $dur-text-out
+  const TEXT_OUT = 420;                      // $dur-text-out
   const AUTOPLAY = 5000;                     // jeda antar slide (ms)
-  const PARALLAX = 40;                       // geser foto di dalam slide (%)
+  const NAV_LOCK = 1350;                     // jeda minimum antar navigasi (ms)
+
+  // ---------- Koreografi gambar (meniru video referensi) ----------
+  // 1. Objek lama mulai jatuh duluan, tiap objek dengan jeda & putaran sendiri.
+  // 2. Latar baru menyapu masuk dari atas, mendorong latar lama ke bawah.
+  // 3. Objek baru ikut masuk tapi tertinggal di belakang latarnya: sendok
+  //    berputar ke posisi tegak, cangkir menyusul, daun muncul paling akhir.
+  // y = jarak tambahan (× tinggi panel), r = putaran awal/akhir (derajat).
+  const SWEEP = { delay: 260, duration: 1000, easing: 'cubic-bezier(.7, 0, .25, 1)' };
+
+  const OUT = {
+    duration: 950,
+    easing: 'cubic-bezier(.4, 0, .6, 1)',
+    objects: {
+      leaf:           { delay: 0,   y: .42, r: 55 },
+      'beans-top':    { delay: 30,  y: .46, r: 35 },
+      spoon:          { delay: 60,  y: .40, r: 38 },
+      cup:            { delay: 100, y: .34, r: 12 },
+      'beans-right':  { delay: 130, y: .48, r: -28 },
+      'beans-bottom': { delay: 160, y: .52, r: 24 },
+    },
+  };
+
+  const IN = {
+    duration: 1150,
+    easing: 'cubic-bezier(.16, 1, .3, 1)',
+    objects: {
+      cup:            { delay: 380, y: .30, r: -10 },
+      spoon:          { delay: 420, y: .45, r: -40 },
+      'beans-top':    { delay: 450, y: .50, r: -30 },
+      'beans-right':  { delay: 490, y: .38, r: 24 },
+      'beans-bottom': { delay: 530, y: .42, r: -22 },
+      leaf:           { delay: 720, y: .12, r: -70, scale: .55, fade: true },
+    },
+  };
 
   const hero = document.getElementById('hero');
   if (!hero) return;
 
-  const slides = [...hero.querySelectorAll('.slide')];
+  const slides = [...hero.querySelectorAll('.scene')];
   const products = [...hero.querySelectorAll('.product')];
   const dots = [...hero.querySelectorAll('.dot')];
   const media = hero.querySelector('.hero__media');
@@ -52,57 +84,95 @@
       announcer.textContent = `${products[next].querySelector('.product__title').textContent.trim()}, ${next + 1} dari ${count}`;
     }
 
-    const lock = reduceMotion.matches ? 300 : MEDIA_DURATION;
+    const lock = reduceMotion.matches ? 400 : NAV_LOCK;
     setTimeout(() => { busy = false; }, lock);
 
     restartAutoplay();
   }
 
+  const objectsOf = (scene) => [...scene.querySelectorAll('.obj')];
+  let cleanupTimer = null;
+
+  // Hentikan semua animasi yang masih berjalan dan rapikan kelasnya
+  function settleScenes() {
+    clearTimeout(cleanupTimer);
+    slides.forEach((s) => {
+      s.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      s.classList.remove('is-leaving');
+    });
+  }
+
+  // Objek scene baru masuk (dipakai juga untuk animasi pembuka)
+  function objectsIn(scene, dir) {
+    const h = media.clientHeight;
+    objectsOf(scene).forEach((el) => {
+      const m = IN.objects[el.dataset.obj];
+      if (!m) return;
+      const from = {
+        transform: `translateY(${-dir * m.y * h}px) rotate(${m.r}deg) scale(${m.scale ?? 1})`,
+        opacity: m.fade ? 0 : 1,
+      };
+      el.animate([from, { transform: 'none', opacity: 1 }], {
+        duration: IN.duration,
+        delay: m.delay,
+        easing: IN.easing,
+        fill: 'backwards',
+      });
+    });
+  }
+
   function animateMedia(prevIdx, nextIdx, dir) {
     const out = slides[prevIdx];
     const inn = slides[nextIdx];
-    const outImg = out.querySelector('img');
-    const innImg = inn.querySelector('img');
 
-    slides.forEach((s) => s.getAnimations().forEach((a) => a.finish()));
-
+    settleScenes();
     out.classList.remove('is-active');
+    out.classList.add('is-leaving');
     inn.classList.add('is-active');
 
     if (reduceMotion.matches) {
-      inn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      inn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+      cleanupTimer = setTimeout(() => out.classList.remove('is-leaving'), 400);
       return;
     }
 
-    const opts = { duration: MEDIA_DURATION, easing: MEDIA_EASE };
+    const h = media.clientHeight;
 
-    // Slide baru naik dari bawah (atau turun dari atas saat mundur);
-    // fotonya bergeser berlawanan arah sehingga terasa seperti tirai terbuka.
+    // Objek lama jatuh keluar lebih dulu, masing-masing dengan gayanya sendiri
+    objectsOf(out).forEach((el) => {
+      const m = OUT.objects[el.dataset.obj];
+      if (!m) return;
+      el.animate(
+        [
+          { transform: 'none' },
+          { transform: `translateY(${dir * m.y * h}px) rotate(${m.r}deg)` },
+        ],
+        { duration: OUT.duration, delay: m.delay, easing: OUT.easing, fill: 'both' }
+      );
+    });
+
+    // Latar: yang lama terdorong, yang baru menyapu masuk (arah next = dari atas)
+    const sweep = { duration: SWEEP.duration, delay: SWEEP.delay, easing: SWEEP.easing, fill: 'both' };
+    out.animate(
+      [{ transform: 'translateY(0)' }, { transform: `translateY(${dir * 100}%)` }],
+      sweep
+    );
     inn.animate(
-      [{ transform: `translateY(${dir * 100}%)` }, { transform: 'translateY(0)' }],
-      opts
-    );
-    innImg.animate(
-      [{ transform: `translateY(${-dir * PARALLAX}%)` }, { transform: 'translateY(0)' }],
-      opts
+      [{ transform: `translateY(${-dir * 100}%)` }, { transform: 'translateY(0)' }],
+      { ...sweep, fill: 'backwards' }
     );
 
-    // Slide lama terdorong keluar
-    out.style.zIndex = 1;
-    const outAnim = out.animate(
-      [{ transform: 'translateY(0)' }, { transform: `translateY(${-dir * 100}%)` }],
-      { ...opts, fill: 'forwards' }
-    );
-    outImg.animate(
-      [{ transform: 'translateY(0)' }, { transform: `translateY(${dir * PARALLAX}%)` }],
-      { ...opts, fill: 'forwards' }
-    );
+    objectsIn(inn, dir);
 
-    outAnim.onfinish = () => {
-      out.style.zIndex = '';
-      out.getAnimations().forEach((a) => a.cancel());
-      outImg.getAnimations().forEach((a) => a.cancel());
-    };
+    // Rapikan scene lama setelah semuanya selesai
+    const longest = Math.max(
+      SWEEP.delay + SWEEP.duration,
+      ...Object.values(OUT.objects).map((m) => m.delay + OUT.duration)
+    );
+    cleanupTimer = setTimeout(() => {
+      out.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      out.classList.remove('is-leaving');
+    }, longest + 50);
   }
 
   function animateText(prevIdx, nextIdx) {
@@ -232,5 +302,6 @@
   const first = products[0];
   first.classList.remove('is-active');
   requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('is-active')));
+  if (!reduceMotion.matches) objectsIn(slides[0], 1);
   restartAutoplay();
 })();

@@ -17,34 +17,7 @@
   }
 }
 
-// ---------- Panel kiri: foto ----------
-.hero__media {
-  position: relative;
-  overflow: hidden;
-  background: #dcd7d3;
-  touch-action: pan-x; // geser vertikal ditangani JS
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--bg);
-  transform: translateY(100%);
-  will-change: transform;
-
-  &.is-active {
-    z-index: 2;
-    transform: none;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    will-change: transform;
-  }
-}
+// Panel kiri (foto berlapis) ada di _scene.scss
 
 .copyright {
   position: absolute;
@@ -186,9 +159,14 @@ $dot-ring: 30px;
     color: $c-muted;
   }
 
-  // posisi awal: tersembunyi di bawah batas mask, tanpa transisi
+  // Seperti referensi: teks lama memudar sambil naik, teks baru muncul
+  // dari bawah dan sempat bertumpuk sebentar (crossfade).
+  .mask { overflow: visible; }
+
+  // posisi awal: sedikit di bawah dan transparan, tanpa transisi
   .mask > * {
-    transform: translateY(110%);
+    opacity: 0;
+    transform: translateY(64px);
     transition: none;
   }
 
@@ -197,8 +175,11 @@ $dot-ring: 30px;
     visibility: visible;
 
     .mask > * {
+      opacity: 1;
       transform: none;
-      transition: transform $dur-text-in $ease-out;
+      transition:
+        transform $dur-text-in $ease-out,
+        opacity $dur-text-in * .8 $ease-out;
     }
 
     @for $i from 1 through 3 {
@@ -209,13 +190,23 @@ $dot-ring: 30px;
     }
   }
 
-  // keluar: naik dan hilang ke atas
+  // keluar: memudar sambil naik
   &.is-leaving {
     visibility: visible;
 
     .mask > * {
-      transform: translateY(-110%);
-      transition: transform $dur-text-out $ease-in;
+      opacity: 0;
+      transform: translateY(-48px);
+      transition:
+        transform $dur-text-out $ease-in,
+        opacity $dur-text-out $ease-in;
+    }
+
+    @for $i from 1 through 3 {
+      > :nth-child(#{$i}) .mask > *,
+      > .mask:nth-child(#{$i}) > * {
+        transition-delay: ($i - 1) * 50ms;
+      }
     }
   }
 }
@@ -224,7 +215,7 @@ $dot-ring: 30px;
 .no-js .product:first-child {
   visibility: visible;
 
-  .mask > * { transform: none; }
+  .mask > * { opacity: 1; transform: none; }
 }
 
 .btn {
@@ -299,8 +290,9 @@ $dot-ring: 30px;
   .product.is-active .mask > *,
   .product.is-leaving .mask > * {
     transition: none !important;
-    transform: none;
   }
+
+  .product.is-active .mask > * { opacity: 1; transform: none; }
 
   .product.is-leaving { visibility: hidden; }
 
