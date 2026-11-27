@@ -1,0 +1,20 @@
+// Entry point halaman index (Lottie) — dikompilasi ke css/home.css
+@use 'variables' as *;
+@use 'base';
+
+.home__main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.lottie {
+  width: min(90vw, 720px);
+  aspect-ratio: 1;
+
+  // Wadah kosong tidak memakan ruang sampai file animasi diisi
+  &[data-src=''] { display: none; }
+
+  svg { display: block; }
+}

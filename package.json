@@ -4,8 +4,8 @@
   "private": true,
   "description": "Landing page kopi beranimasi",
   "scripts": {
-    "build": "sass scss/style.scss css/style.css --no-source-map --style=expanded",
-    "watch": "sass scss/style.scss css/style.css --watch",
+    "build": "sass scss:css --no-source-map --style=expanded",
+    "watch": "sass scss:css --watch",
     "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {

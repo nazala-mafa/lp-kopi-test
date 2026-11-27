@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+# staging hasil ekspor PhotoCraft (write root)
+assets/layers/
