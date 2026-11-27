@@ -3,3 +3,12 @@
 @use 'header';
 @use 'hero';
 @use 'scene';
+
+@use 'mixins' as *;
+
+// Halaman menu: satu layar penuh, navigasi lewat slider
+body {
+  overflow: hidden;
+
+  @include mobile { overflow: auto; }
+}

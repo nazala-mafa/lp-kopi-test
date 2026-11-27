@@ -1,0 +1,27 @@
+// Token desain halaman index (terpisah dari halaman menu)
+$brown: #6e5a4b;
+$brown-dark: #4f3f33;
+$yellow: #f5c11b;
+$yellow-dark: #e0ab00;
+$coral: #e8574a;
+$ink: #3b302a;
+$muted: #8b817a;
+$line: #ece7e1;
+$paper: #ffffff;
+$cream: #fffaf0;
+
+$f-display: 'Fraunces', Georgia, serif;
+$f-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$container: 1200px;
+$gutter: clamp(1.25rem, 4vw, 3rem);
+$radius: 14px;
+
+$ease-out: cubic-bezier(.22, 1, .36, 1);
+$ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+$bp-md: 960px;
+$bp-sm: 640px;
+
+@mixin md { @media (max-width: $bp-md) { @content; } }
+@mixin sm { @media (max-width: $bp-sm) { @content; } }

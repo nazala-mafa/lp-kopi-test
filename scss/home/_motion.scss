@@ -1,0 +1,41 @@
+@use 'tokens' as *;
+
+// ---------- Muncul saat di-scroll (diaktifkan JS) ----------
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity .9s $ease-out,
+    transform .9s $ease-out;
+  transition-delay: var(--d, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Gerak mengambang untuk objek dekorasi ----------
+.float { animation: float 5s ease-in-out infinite; }
+.float--delay { animation-delay: -2.5s; }
+.spin-slow { animation: spin 26s linear infinite; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -12px; rotate: -2deg; }
+}
+
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+
+  .float,
+  .spin-slow,
+  .sparkle,
+  .carousel__track .is-entering { animation: none; }
+}

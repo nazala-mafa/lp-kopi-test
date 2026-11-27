@@ -1,0 +1,83 @@
+@use 'tokens' as *;
+
+// Latar garis bergelombang kuning pucat
+$waves: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44' viewBox='0 0 240 44'%3E%3Cpath d='M0 22c30-14 30 14 60 0s30-14 60 0 30 14 60 0 30-14 60 0' fill='none' stroke='%23f5c11b' stroke-opacity='.22' stroke-width='1.5'/%3E%3C/svg%3E";
+
+.about {
+  position: relative;
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  background: url($waves) repeat center / 240px 44px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+    align-items: center;
+
+    @include md { grid-template-columns: 1fr; }
+  }
+
+  &__block {
+    max-width: 24rem;
+
+    .section-text { margin-bottom: 1.8rem; }
+
+    &--purpose {
+      align-self: end;
+      padding-bottom: 2rem;
+    }
+  }
+
+  &__sub {
+    margin: 1.2rem 0 .9rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $ink;
+
+    &--lg { margin-top: 0; }
+  }
+
+  &__photo {
+    position: relative;
+    width: min(100%, 420px);
+
+    > img:first-child {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: $radius;
+      box-shadow: 0 30px 50px -30px rgba($brown-dark, .55);
+    }
+
+    &--1 {
+      justify-self: end;
+      margin-top: 2rem;
+    }
+
+    &--2 {
+      margin-top: -6rem;
+
+      @include md {
+        margin-top: 0;
+        order: 4;
+      }
+    }
+  }
+
+  &__deco {
+    position: absolute;
+    filter: drop-shadow(0 12px 14px rgba($brown-dark, .3));
+
+    &--splash {
+      top: -10%;
+      left: -2%;
+      width: 24%;
+    }
+
+    &--top {
+      right: -12%;
+      bottom: -6%;
+      width: 26%;
+    }
+  }
+}

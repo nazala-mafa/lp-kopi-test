@@ -17,12 +17,6 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-}
-@media (max-width: 900px) {
-  body {
-    overflow: auto;
-  }
 }
 
 img {
@@ -517,4 +511,13 @@ button {
 
 .obj--cup {
   filter: drop-shadow(10px 16px 18px rgba(43, 26, 16, 0.22)) drop-shadow(3px 5px 4px rgba(43, 26, 16, 0.12));
+}
+
+body {
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
 }

@@ -3,23 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rasa Kopi</title>
-  <meta name="description" content="Rasa Kopi — racikan kopi pilihan.">
+  <title>Rasa Kopi — Temukan Kopi Terbaik</title>
+  <meta name="description" content="Rasa Kopi: biji kopi organik rendah asam, dipanggang dalam jumlah kecil.">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/home/img/hero-bag.webp" type="image/webp">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body class="home">
-  <main class="home__main">
-    <!--
-      Wadah animasi Lottie. Isi data-src dengan path file JSON dari
-      assets/lottie/, contoh: data-src="assets/lottie/intro.json"
-    -->
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <!-- ============ Navigasi ============ -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <nav class="nav__links" aria-label="Utama">
+        <a href="#produk" class="is-current">Produk</a>
+        <a href="menu.html">Menu</a>
+        <a href="#terlaris">Ulasan</a>
+        <a href="#tentang">Tentang Kami</a>
+      </nav>
+
+      <a class="logo" href="index.html" aria-label="Rasa Kopi, beranda">
+        <span class="logo__box">Rasa<br>Kopi</span>
+      </a>
+
+      <div class="nav__icons">
+        <button aria-label="Cari">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+        <button aria-label="Keranjang">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </button>
+        <button aria-label="Akun">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <span class="hero__corner" aria-hidden="true"></span>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="hero__badge reveal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
+          </span>
+          <h1 class="hero__title reveal">
+            Temukan <span class="hl">Kopi Terbaik</span>
+          </h1>
+          <p class="hero__text reveal">
+            Di Rasa Kopi, setiap cangkir adalah perjalanan. Sejak awal kami
+            berkomitmen menyempurnakan seni kopi: memilih biji terbaik dan
+            meracik blend yang istimewa.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary" href="#produk">Belanja Sekarang</a>
+            <a class="link-underline" href="#tentang">Jelajahi</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <svg class="hero__pattern" viewBox="0 0 260 300"><use href="#maze"/></svg>
+          <svg class="sparkle sparkle--1" viewBox="0 0 24 24"><use href="#sparkle"/></svg>
+          <svg class="sparkle sparkle--2" viewBox="0 0 24 24"><use href="#sparkle"/></svg>
+          <img class="hero__bag float" src="assets/home/img/hero-bag.webp" alt="" width="530" height="584">
+          <img class="hero__cup float float--delay" src="assets/home/img/hero-cup.webp" alt="" width="208" height="260">
+        </div>
+      </div>
+
+      <div class="container hero__meta">
+        <dl class="stats reveal">
+          <div>
+            <dt>Bahan</dt>
+            <dd>100% Organik</dd>
+          </div>
+          <div>
+            <dt>Jenis</dt>
+            <dd>Minuman Kopi</dd>
+          </div>
+        </dl>
+
+        <div class="rating reveal">
+          <div>
+            <span class="rating__stars" aria-label="Bintang 5">★★★★★</span>
+            <p class="rating__text"><strong>Lebih dari <span>3.254</span></strong> ulasan bintang lima</p>
+          </div>
+          <div class="avatars" aria-hidden="true">
+            <span style="--c:#c9a27a">A</span>
+            <span style="--c:#8a5b3d">R</span>
+            <span style="--c:#e2867a">D</span>
+            <span style="--c:#6e5a4b">+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Produk unggulan ============ -->
+    <section class="featured" id="produk">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 class="section-title reveal">Produk<br>Unggulan</h2>
+          <svg class="squiggle" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 14c8-10 14 8 22 0s14-10 22 0 14 8 22-2c3-3 6-4 10-2"/></svg>
+          <p class="section-text reveal">
+            Koleksi unggulan kami menampilkan kopi terbaik Rasa Kopi. Biji kami
+            dipanggang cukup lama hingga rendah asam, tanpa menghilangkan rasa
+            dan kerumitan aromanya.
+          </p>
+        </div>
+
+        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Produk unggulan">
+          <ul class="carousel__track featured__track">
+            <li class="product-tile" data-slot="prev">
+              <div class="product-tile__info">
+                <h3>Medium Roast</h3>
+                <p>Paket Hemat</p>
+              </div>
+              <img src="assets/home/img/featured-medium.webp" alt="Kemasan kopi Medium Roast" width="124" height="134" loading="lazy">
+            </li>
+            <li class="product-tile" data-slot="current">
+              <div class="product-tile__info">
+                <h3>Biji Mentah</h3>
+                <p>Organik, Rendah Asam</p>
+              </div>
+              <img src="assets/home/img/featured-unroasted.webp" alt="Kemasan biji kopi mentah" width="164" height="212" loading="lazy">
+            </li>
+            <li class="product-tile" data-slot="next">
+              <div class="product-tile__info">
+                <h3>Light Roast</h3>
+                <p>Biji Utuh</p>
+              </div>
+              <img src="assets/home/img/featured-light.webp" alt="Kemasan kopi Light Roast" width="138" height="144" loading="lazy">
+            </li>
+          </ul>
+
+          <div class="pager">
+            <button class="pager__btn" data-prev aria-label="Produk sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7l-5 5 5 5"/></svg></button>
+            <p class="pager__count" aria-live="polite"><strong data-current>01</strong>/<span data-total>03</span></p>
+            <button class="pager__btn" data-next aria-label="Produk berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tentang kami ============ -->
+    <section class="about" id="tentang">
+      <div class="container about__grid">
+        <div class="about__block reveal">
+          <h2 class="section-title">Tentang Kami</h2>
+          <h3 class="about__sub">Beginilah Rasa Kopi Lahir</h3>
+          <p class="section-text">
+            Setelah mencicipi kopi paling bersih dan murni di sebuah dataran
+            tinggi, kami bertekad menghadirkan rasa yang sama di rumah.
+          </p>
+          <a class="btn btn--primary" href="#produk">Jelajahi</a>
+        </div>
+
+        <figure class="about__photo about__photo--1 reveal">
+          <img src="assets/home/img/about-photo-1.webp" alt="Perempuan berkacamata hitam memegang gelas kopi" width="516" height="692" loading="lazy">
+          <img class="about__deco about__deco--splash float" src="assets/home/img/about-cup-splash.webp" alt="" width="114" height="140" loading="lazy">
+        </figure>
+
+        <figure class="about__photo about__photo--2 reveal">
+          <img src="assets/home/img/about-photo-2.webp" alt="Perempuan bertopi memegang gelas kopi" width="516" height="692" loading="lazy">
+          <img class="about__deco about__deco--top spin-slow" src="assets/home/img/about-cup-top.webp" alt="" width="118" height="120" loading="lazy">
+        </figure>
+
+        <div class="about__block about__block--purpose reveal">
+          <h3 class="about__sub about__sub--lg">Tujuan Kami</h3>
+          <p class="section-text">
+            Di Rasa Kopi, kami melakukan semuanya dengan tujuan. Sederhana saja:
+            membuat kopi 100% organik, sehat, dan lezat bisa dinikmati sebanyak
+            mungkin orang. Kami berkomitmen menghadirkan kopi yang lebih baik
+            untuk kamu, komunitas, dan bumi.
+          </p>
+          <a class="btn btn--primary" href="#produk">Jelajahi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Terlaris ============ -->
+    <section class="bestsellers" id="terlaris">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="section-title reveal">Paling Laris</h2>
+          <p class="section-text reveal">
+            Pilihan favorit pelanggan kami, dari biji utuh hingga creamer.
+            Semua dipanggang segar dan dikirim langsung dari roastery.
+          </p>
+        </div>
+
+        <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Produk terlaris">
+          <ul class="carousel__track bestsellers__track">
+            <li class="shop-card" data-slot="prev">
+              <div class="shop-card__media"><img src="assets/home/img/best-light-roast.webp" alt="Kemasan biji kopi Light Roast" width="164" height="174" loading="lazy"></div>
+              <h3>Light Roast Biji Utuh</h3>
+              <p class="price">Rp124.000</p>
+              <a class="btn btn--ghost" href="#">Beli</a>
+            </li>
+            <li class="shop-card" data-slot="current">
+              <div class="shop-card__media"><img src="assets/home/img/best-low-acid.webp" alt="Kemasan biji kopi rendah asam" width="222" height="284" loading="lazy"></div>
+              <h3>Biji Kopi Rendah Asam</h3>
+              <p class="price">Rp124.000</p>
+              <a class="btn btn--ghost" href="#">Beli</a>
+            </li>
+            <li class="shop-card" data-slot="next">
+              <div class="shop-card__media"><img src="assets/home/img/best-creamer.webp" alt="Kemasan creamer kopi kolagen" width="126" height="148" loading="lazy"></div>
+              <h3>Creamer Kopi Kolagen</h3>
+              <p class="price">Rp124.000</p>
+              <a class="btn btn--ghost" href="#">Beli</a>
+            </li>
+          </ul>
+
+          <div class="pager">
+            <button class="pager__btn" data-prev aria-label="Produk sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7l-5 5 5 5"/></svg></button>
+            <p class="pager__count" aria-live="polite"><strong data-current>01</strong>/<span data-total>03</span></p>
+            <button class="pager__btn" data-next aria-label="Produk berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Diskon ============ -->
+    <section class="discount">
+      <div class="container discount__grid">
+        <img class="discount__sack reveal" src="assets/home/img/discount-sack.webp" alt="" width="256" height="272" loading="lazy">
+        <div class="discount__copy reveal">
+          <h2 class="discount__title">Dapatkan 10% <span>Diskon</span></h2>
+          <p>Daftarkan email kamu untuk promo dan info biji terbaru.</p>
+          <form class="subscribe" novalidate>
+            <label class="sr-only" for="email">Alamat email</label>
+            <input id="email" name="email" type="email" placeholder="Alamat email kamu" autocomplete="email" required>
+            <button class="btn btn--primary" type="submit">Daftar</button>
+            <p class="subscribe__msg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wadah Lottie (opsional): isi data-src dengan file di assets/lottie/ -->
     <div class="lottie" id="lottie-hero" data-src="" data-loop="true" data-autoplay="true" aria-hidden="true"></div>
   </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="index.html" aria-label="Rasa Kopi, beranda">
+        <span class="logo__box">Rasa<br>Kopi</span>
+      </a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#produk">Produk</a>
+        <a href="menu.html">Menu</a>
+        <a href="#terlaris">Ulasan</a>
+        <a href="#tentang">Tentang Kami</a>
+      </nav>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21 7.4c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.1 15.6 2C14.1 2 9.9 2 8.4 2 6.9 2.1 5.6 2.4 4.5 3.5S3.1 5.9 3 7.4C3 8.9 3 15.1 3 16.6c.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5h7.2c1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9V7.4z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Rasa Kopi. Hak cipta dilindungi.</p>
+    <p class="footer__credit">
+      Desain terinspirasi dari
+      <a href="https://dribbble.com/shots/24629473-Febula-Shopify-Product-Landing-Page-for-Coffee-Store" target="_blank" rel="noopener noreferrer">Febula — Shopify Product Landing Page for Coffee Store</a>
+      di Dribbble.
+    </p>
+  </footer>
+
+  <!-- Simbol SVG yang dipakai ulang -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 0c.7 6.2 5.1 10.9 12 12-6.9 1.1-11.3 5.8-12 12-.7-6.2-5.1-10.9-12-12C6.9 10.9 11.3 6.2 12 0z"/></symbol>
+    <symbol id="maze" viewBox="0 0 260 300">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M20 20h40M80 10v30M100 30h30M150 15v25M170 20h40M230 10v40M20 60v30M45 55h35M100 60v35M120 75h30M175 55v30M195 70h45"/>
+        <path d="M15 110h35M70 100v40M90 115h25M140 100v30M160 120h35M215 105v35M30 150v35M50 165h40M110 150v25M130 160h30M180 150v40M200 170h40"/>
+        <path d="M15 210h30M65 200v40M85 215h35M140 205v30M160 220h30M210 200v45M30 255v30M50 270h40M110 255v30M130 265h35M185 255v30M205 270h40"/>
+      </g>
+    </symbol>
+  </svg>
 
   <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" defer></script>
   <script src="js/home.js" defer></script>

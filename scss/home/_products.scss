@@ -1,0 +1,136 @@
+@use 'tokens' as *;
+
+// ---------- Karusel 3 slot (dipakai Produk Unggulan & Paling Laris) ----------
+// JS mengatur data-slot = prev | current | next | hidden; urutan tampil lewat CSS order.
+.carousel__track {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    transition:
+      transform .7s $ease-out,
+      opacity .5s ease;
+  }
+
+  [data-slot='prev'] { order: 1; }
+  [data-slot='current'] { order: 2; }
+  [data-slot='next'] { order: 3; }
+  [data-slot='hidden'] { display: none; }
+
+  // animasi masuk saat item berganti posisi
+  .is-entering { animation: slot-in .7s $ease-out both; }
+
+  @include md {
+    grid-template-columns: 1fr;
+
+    [data-slot='prev'],
+    [data-slot='next'] { display: none; }
+  }
+}
+
+@keyframes slot-in {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+}
+
+// ---------- Produk unggulan ----------
+.featured {
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+
+  &__track { margin-top: clamp(2.5rem, 6vw, 5rem); }
+}
+
+.product-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+
+  &__info {
+    h3 {
+      margin: 0;
+      font-family: $f-display;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: $brown;
+    }
+
+    p {
+      margin: 0;
+      font-size: .68rem;
+      color: $yellow-dark;
+    }
+  }
+
+  img {
+    width: 92px;
+    filter: drop-shadow(0 14px 16px rgba($brown-dark, .2));
+    transition: transform .6s $ease-out;
+  }
+
+  &:hover img { transform: translateY(-6px) rotate(-2deg); }
+
+  &[data-slot='current'] {
+    h3 { font-size: 1.35rem; }
+    img { width: 130px; }
+  }
+}
+
+// ---------- Paling laris ----------
+.bestsellers {
+  padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem);
+
+  &__track { margin-top: clamp(2.5rem, 6vw, 5rem); }
+}
+
+.shop-card {
+  text-align: center;
+
+  &__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1.05;
+    margin-bottom: 1.1rem;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $paper;
+    box-shadow: 0 2px 0 $line, 0 18px 30px -24px rgba($brown-dark, .45);
+    transition: transform .5s $ease-out, box-shadow .5s;
+
+    img {
+      width: 58%;
+      filter: drop-shadow(0 14px 14px rgba($brown-dark, .18));
+    }
+  }
+
+  &:hover &__media {
+    transform: translateY(-6px);
+    box-shadow: 0 2px 0 $line, 0 28px 40px -24px rgba($brown-dark, .5);
+  }
+
+  h3 {
+    margin: 0 0 .2rem;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .price {
+    margin: 0 0 .6rem;
+    font-size: .75rem;
+    color: $coral;
+  }
+
+  &[data-slot='current'] {
+    transform: translateY(-1.5rem);
+
+    .shop-card__media img { width: 66%; }
+    h3 { font-size: .95rem; }
+  }
+
+  &[data-slot='prev'],
+  &[data-slot='next'] { max-width: 230px; justify-self: center; }
+}
