@@ -2,3 +2,12 @@ node_modules/
 .DS_Store
 # staging hasil ekspor PhotoCraft (write root)
 assets/layers/
+
+# log & editor
+*.log
+npm-debug.log*
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
